@@ -1,0 +1,176 @@
+:root {
+  --mp-primary: #1f3a5f;
+  --mp-primary-rgb: 31, 58, 95;
+  --mp-primary-dark: #152a45;
+  --mp-accent: #f07c32;
+  --mp-accent-rgb: 240, 124, 50;
+  --mp-surface: #f4f6fa;
+
+  --bs-primary: var(--mp-primary);
+  --bs-primary-rgb: var(--mp-primary-rgb);
+  --bs-link-color: var(--mp-primary);
+  --bs-link-color-rgb: var(--mp-primary-rgb);
+  --bs-link-hover-color: var(--mp-accent);
+  --bs-border-radius: 0.5rem;
+  --bs-body-font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: var(--mp-surface);
+  color: #1b2430;
+}
+
+h1,
+.h1 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--mp-primary);
+  --bs-btn-border-color: var(--mp-primary);
+  --bs-btn-hover-bg: var(--mp-primary-dark);
+  --bs-btn-hover-border-color: var(--mp-primary-dark);
+  --bs-btn-active-bg: var(--mp-primary-dark);
+  --bs-btn-active-border-color: var(--mp-primary-dark);
+  --bs-btn-disabled-bg: var(--mp-primary);
+  --bs-btn-disabled-border-color: var(--mp-primary);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--mp-primary);
+  --bs-btn-border-color: var(--mp-primary);
+  --bs-btn-hover-bg: var(--mp-primary);
+  --bs-btn-hover-border-color: var(--mp-primary);
+  --bs-btn-active-bg: var(--mp-primary);
+  --bs-btn-active-border-color: var(--mp-primary);
+  --bs-btn-disabled-color: #9aa6b6;
+  --bs-btn-disabled-border-color: #cfd6df;
+}
+
+.cap-first {
+  display: inline-block;
+}
+
+.cap-first::first-letter {
+  text-transform: uppercase;
+}
+
+.btn-accent {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--mp-accent);
+  --bs-btn-border-color: var(--mp-accent);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #d9661d;
+  --bs-btn-hover-border-color: #d9661d;
+  --bs-btn-active-bg: #d9661d;
+  --bs-btn-active-border-color: #d9661d;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: var(--mp-accent);
+  box-shadow: 0 0 0 0.2rem rgba(var(--mp-accent-rgb), 0.25);
+}
+
+.form-check-input:checked {
+  background-color: var(--mp-accent);
+  border-color: var(--mp-accent);
+}
+
+/* Nawigacja */
+.app-navbar {
+  background: var(--mp-primary);
+}
+
+.app-navbar .navbar-brand {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.app-navbar .navbar-brand .dot {
+  color: var(--mp-accent);
+}
+
+.app-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+}
+
+.app-navbar .nav-link:hover {
+  color: #fff;
+}
+
+.app-navbar .nav-link.active {
+  color: #fff;
+  border-bottom-color: var(--mp-accent);
+}
+
+/* Karty */
+.card {
+  border: 0;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.1);
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+  margin: 0;
+}
+
+/* Plan */
+.day-card.today {
+  outline: 2px solid var(--mp-accent);
+}
+
+.day-card .card-header {
+  background: #fff;
+  border-bottom: 1px solid #e9edf3;
+}
+
+.meal-name {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6b7686;
+}
+
+.plan-entry {
+  border-left: 3px solid var(--mp-accent);
+  background: #fbfcfe;
+}
+
+.stat-tile {
+  border-left: 4px solid var(--mp-accent);
+}
+
+.stat-value {
+  font-size: clamp(1rem, 4vw, 1.5rem);
+}
+
+/* Przepisy */
+.recipe-tile {
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  color: inherit;
+}
+
+.recipe-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(16, 24, 40, 0.12);
+}
+
+.kcal-badge {
+  background: rgba(var(--mp-accent-rgb), 0.12);
+  color: #b4531a;
+  font-weight: 600;
+}

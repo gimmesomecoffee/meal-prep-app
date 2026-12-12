@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Meal Planner – prezentacja projektu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --accent: #f07c32;
+    --primary: #1f3a5f;
+    --soft: #e7ecf3;
+    --brown: #b4531a;
+    --bg: #f4f6fa;
+    --text: #1d1d1d;
+    --muted: #666;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text); background: #222; }
+
+  .deck { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; }
+  .slide {
+    display: none;
+    width: 1280px; height: 720px;
+    flex: none;
+    background: #fff;
+    padding: 56px 72px;
+    position: relative;
+    overflow: hidden;
+    transform-origin: center center;
+  }
+  .slide.active { display: flex; flex-direction: column; }
+
+  h1 { font-size: 56px; margin: 0 0 12px; line-height: 1.1; }
+  h2 { font-size: 40px; margin: 0 0 28px; color: var(--primary); border-bottom: 4px solid var(--soft); padding-bottom: 14px; }
+  h3 { font-size: 24px; margin: 0 0 8px; }
+  p, li { font-size: 24px; line-height: 1.45; }
+  ul { margin: 0; padding-left: 28px; }
+  li { margin-bottom: 10px; }
+  .muted { color: var(--muted); }
+  code { background: var(--soft); border-radius: 6px; padding: 2px 8px; font-size: 0.85em; font-family: "SF Mono", Menlo, Consolas, monospace; }
+
+  .title-slide { justify-content: center; background: linear-gradient(135deg, var(--soft), #fff 60%); }
+  .title-slide .badge { font-size: 22px; color: var(--primary); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; }
+  .title-slide .meta { margin-top: 40px; font-size: 22px; color: var(--muted); line-height: 1.6; }
+
+  .cols { display: flex; gap: 32px; flex: 1; }
+  .col { flex: 1; }
+  .card { background: var(--bg); border-radius: 18px; padding: 22px 26px; }
+  .card h3 { color: var(--brown); }
+  .card p, .card li { font-size: 21px; margin: 0 0 8px; }
+  .tag { display: inline-block; background: var(--accent); color: #fff; border-radius: 999px; padding: 2px 14px; font-size: 18px; font-weight: 600; margin-bottom: 10px; }
+
+  table { border-collapse: collapse; width: 100%; font-size: 21px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid #e5e5e5; vertical-align: top; }
+  th { background: var(--soft); color: var(--primary); }
+
+  .flow { display: flex; align-items: stretch; gap: 14px; margin-top: 14px; }
+  .box { flex: 1; background: var(--bg); border: 2px solid var(--soft); border-radius: 16px; padding: 18px; text-align: center; font-size: 21px; }
+  .box strong { display: block; font-size: 24px; color: var(--primary); margin-bottom: 6px; }
+  .arrow { align-self: center; font-size: 34px; color: var(--accent); }
+
+  .shots { display: flex; gap: 24px; align-items: flex-start; justify-content: center; flex: 1; min-height: 0; }
+  .shots figure { margin: 0; text-align: center; height: 100%; display: flex; flex-direction: column; min-height: 0; }
+  .shots img { border-radius: 14px; box-shadow: 0 6px 24px rgba(0,0,0,0.18); max-height: 490px; width: auto; object-fit: contain; }
+  .shots figcaption { margin-top: 10px; font-size: 18px; color: var(--muted); }
+
+  .big { font-size: 90px; font-weight: 800; color: var(--accent); line-height: 1; }
+  .stats { display: flex; gap: 24px; margin-bottom: 24px; }
+  .stat { flex: 1; background: var(--soft); border-radius: 16px; padding: 18px 22px; text-align: center; }
+  .stat .label { font-size: 20px; color: var(--primary); }
+
+  .footer { position: absolute; left: 72px; right: 72px; bottom: 22px; display: flex; justify-content: space-between; font-size: 16px; color: #999; }
+
+  .hint { position: fixed; bottom: 8px; right: 12px; color: #aaa; font-size: 13px; }
+
+  @page { size: 1280px 720px; margin: 0; }
+  @media print {
+    html, body { background: #fff; height: auto; }
+    .deck { display: block; width: auto; height: auto; }
+    .slide { display: flex !important; flex-direction: column; page-break-after: always; break-after: page; transform: none !important; }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+    .hint { display: none; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+  <!-- 1. Tytuł -->
+  <section class="slide title-slide">
+    <div class="badge">Frameworki programowania – projekt zaliczeniowy</div>
+    <h1>Meal Planner</h1>
+    <p style="font-size:32px;margin:0">Planer posiłków z listą zakupów</p>
+    <div class="meta">
+      Krystian Ogrodowczyk<br>
+      Informatyka, studia I stopnia, semestr VII, rok akademicki 2026/2027<br>
+      Prowadzący: mgr inż. Piotr Szymański
+    </div>
+  </section>
+
+  <!-- 2. Problem -->
+  <section class="slide">
+    <h2>Dla kogo i jaki problem</h2>
+    <div class="cols">
+      <div class="col">
+        <ul>
+          <li>Osoba, która planuje posiłki na cały tydzień i pilnuje kalorii.</li>
+          <li>Dotąd: przepisy w jednym miejscu, plan w notatniku, zakupy w głowie.</li>
+          <li>Rozwiązanie: <strong>jedna aplikacja</strong>, w której przepis trafia do planu, a plan sam zamienia się w listę zakupów.</li>
+        </ul>
+      </div>
+      <div class="col card">
+        <h3>Zasoby i relacje</h3>
+        <p><strong>Przepis</strong> – nazwa, kcal, opis</p>
+        <p>↳ <strong>Składniki</strong> – nazwa, ilość, jednostka</p>
+        <p><strong>Wpis planu</strong> – data + posiłek + przepis</p>
+        <p><strong>Lista zakupów</strong> – wyliczana ze składników planu, nie przechowywana</p>
+      </div>
+    </div>
+    <div class="footer"><span>Meal Planner</span><span>2</span></div>
+  </section>
+
+  <!-- 3. Funkcje -->
+  <section class="slide">
+    <h2>Najważniejsze funkcje</h2>
+    <div class="cols">
+      <div class="col card">
+        <span class="tag">Przepisy</span>
+        <ul>
+          <li>CRUD ze składnikami</li>
+          <li>Szukanie, filtr kcal, sortowanie</li>
+          <li>Stronicowanie</li>
+        </ul>
+      </div>
+      <div class="col card">
+        <span class="tag">Plan</span>
+        <ul>
+          <li>Tydzień w kolumnach dni</li>
+          <li>4 posiłki dziennie</li>
+          <li>Suma kcal na dzień</li>
+        </ul>
+      </div>
+      <div class="col card">
+        <span class="tag">Zakupy</span>
+        <ul>
+          <li>Zakres dat do wyboru</li>
+          <li>Ten sam składnik sumowany</li>
+          <li>Odhaczanie pozycji</li>
+        </ul>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:24px">Responsywny układ: górny pasek nawigacji (zwijany na telefonie) i siatka kart.</p>
+    <div class="footer"><span>Meal Planner</span><span>3</span></div>
+  </section>
+
+  <!-- 4. Architektura -->
+  <section class="slide">
+    <h2>Architektura</h2>
+    <div class="flow">
+      <div class="box"><strong>Przeglądarka</strong>React (komponenty klienckie) + Bootstrap</div>
+      <div class="arrow">⇄</div>
+      <div class="box"><strong>Next.js</strong>Route handlers<br><code>/api/recipes</code> <code>/api/plan</code> <code>/api/shopping</code></div>
+      <div class="arrow">⇄</div>
+      <div class="box"><strong>SQLite</strong>plik <code>mealplanner.db</code></div>
+    </div>
+    <ul style="margin-top:36px">
+      <li><strong>Jeden projekt</strong>: interfejs i API w Next.js, bez osobnego backendu.</li>
+      <li>Strony: <code>/</code> plan, <code>/przepisy</code>, <code>/przepisy/[id]</code> (dynamiczna), <code>/przepisy/nowy</code>, <code>/zakupy</code>.</li>
+      <li>Komponenty wielokrotnego użytku: <code>RecipeForm</code>, <code>RecipePicker</code>, <code>BottomNav</code>.</li>
+      <li>Dane trwałe: po restarcie nic nie znika.</li>
+    </ul>
+    <div class="footer"><span>Meal Planner</span><span>4</span></div>
+  </section>
+
+  <!-- 5. Frameworki -->
+  <section class="slide">
+    <h2>Trzy frameworki, trzy role</h2>
+    <table>
+      <tr><th>Framework</th><th>Kategoria</th><th>Rola</th><th>Co wykorzystano</th></tr>
+      <tr><td><strong>Next.js 16.5</strong></td><td>A – aplikacja</td><td>UI + API REST</td><td>App Router, route handlers, strona dynamiczna, komponenty serwerowe i klienckie, nagłówki w configu</td></tr>
+      <tr><td><strong>Bootstrap 5.3</strong></td><td>B – UI</td><td>Wygląd i responsywność</td><td>Siatka i karty, navbar, modal, formularze z <code>is-invalid</code>, pasek postępu, własny motyw kolorów</td></tr>
+      <tr><td><strong>Playwright 1.65</strong></td><td>C – testy</td><td>Testy automatyczne</td><td>E2E (desktop + telefon), testy API, uruchamianie buildu produkcyjnego</td></tr>
+    </table>
+    <p class="muted" style="margin-top:22px">Dodatkowo: React 19 (w ramach Next.js) i SQLite przez <code>better-sqlite3</code>.</p>
+    <div class="footer"><span>Meal Planner</span><span>5</span></div>
+  </section>
+
+  <!-- 6. Dlaczego -->
+  <section class="slide">
+    <h2>Dlaczego te, a nie alternatywy</h2>
+    <div class="cols">
+      <div class="col card">
+        <span class="tag">Next.js</span>
+        <p><strong>vs Nuxt, SvelteKit</strong></p>
+        <p>Podobne możliwości fullstack. Wybrany, bo był omawiany na zajęciach, a UI i API są w jednym projekcie.</p>
+      </div>
+      <div class="col card">
+        <span class="tag">Bootstrap</span>
+        <p><strong>vs Tailwind, Material UI</strong></p>
+        <p>Gotowe komponenty i siatka, mało własnego CSS. Tailwind daje większą swobodę, ale kosztem pracy przy każdym elemencie.</p>
+      </div>
+      <div class="col card">
+        <span class="tag">Playwright</span>
+        <p><strong>vs Cypress, Vitest</strong></p>
+        <p>Jedno narzędzie do przeglądarki i API, profile mobilne, sam startuje serwer. Vitest to głównie testy jednostkowe.</p>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:24px"><strong>Framework a biblioteka:</strong> framework narzuca strukturę i sam wywołuje nasz kod. React sam w sobie jest biblioteką, dlatego używany jest w ramach Next.js.</p>
+    <div class="footer"><span>Meal Planner</span><span>6</span></div>
+  </section>
+
+  <!-- 7. API -->
+  <section class="slide">
+    <h2>API REST</h2>
+    <table>
+      <tr><th>Metoda</th><th>Ścieżka</th><th>Kody</th></tr>
+      <tr><td>GET</td><td><code>/api/recipes</code> (q, max_kcal, sort, order, page, limit)</td><td>200</td></tr>
+      <tr><td>POST</td><td><code>/api/recipes</code></td><td>201, 400</td></tr>
+      <tr><td>GET · PUT · PATCH · DELETE</td><td><code>/api/recipes/:id</code></td><td>200, 204, 400, 404</td></tr>
+      <tr><td>GET · POST · DELETE</td><td><code>/api/plan</code>, <code>/api/plan/:id</code></td><td>200, 201, 204, 400, 404</td></tr>
+      <tr><td>GET</td><td><code>/api/shopping?from=&amp;to=</code></td><td>200, 400</td></tr>
+    </table>
+    <p style="margin-top:22px"><strong>Walidacja po stronie serwera</strong> niezależnie od formularza: długości, zakresy, format daty, dozwolone posiłki. Błąd to <code>400</code> z komunikatami przy polach.</p>
+    <div class="footer"><span>Meal Planner</span><span>7</span></div>
+  </section>
+
+  <!-- 8. Demo: telefon -->
+  <section class="slide">
+    <h2>Demo: plan i zakupy (telefon)</h2>
+    <div class="shots">
+      <figure><img src="screenshots/plan-mobile.png" alt="Plan tygodnia na telefonie"><figcaption>Plan: podsumowanie i karty dni</figcaption></figure>
+      <figure><img src="screenshots/modal-mobile.png" alt="Wybór przepisu na telefonie"><figcaption>Dodawanie przepisu do planu</figcaption></figure>
+      <figure><img src="screenshots/zakupy-mobile.png" alt="Lista zakupów na telefonie"><figcaption>Zakupy: zsumowane składniki</figcaption></figure>
+    </div>
+    <div class="footer"><span>Meal Planner</span><span>8</span></div>
+  </section>
+
+  <!-- 9. Demo: desktop -->
+  <section class="slide">
+    <h2>Demo: scenariusz na żywo</h2>
+    <div class="cols">
+      <div class="col">
+        <ol style="font-size:24px;line-height:1.5;padding-left:30px;margin:0">
+          <li>Dodaję przepis ze składnikami.</li>
+          <li><strong>Błąd:</strong> wysyłam pusty formularz, widać komunikaty przy polach.</li>
+          <li>Dodaję przepis do planu na dziś, suma kcal rośnie.</li>
+          <li>Otwieram listę zakupów, składniki są zsumowane.</li>
+          <li>Edytuję i usuwam przepis (z potwierdzeniem).</li>
+        </ol>
+      </div>
+      <div class="shots" style="flex:1.1">
+        <figure><img src="screenshots/plan-desktop.png" alt="Plan tygodnia na komputerze" style="max-height:440px"><figcaption>Plan tygodnia na komputerze</figcaption></figure>
+      </div>
+    </div>
+    <div class="footer"><span>Meal Planner</span><span>9</span></div>
+  </section>
+
+  <!-- 10. Testy -->
+  <section class="slide">
+    <h2>Testy automatyczne (Playwright)</h2>
+    <div class="stats">
+      <div class="stat"><div class="big">29</div><div class="label">testów, wszystkie przechodzą</div></div>
+      <div class="stat"><div class="big">13</div><div class="label">API (201, 400, 404, 204…)</div></div>
+      <div class="stat"><div class="big">14</div><div class="label">E2E: desktop + telefon</div></div>
+      <div class="stat"><div class="big">2</div><div class="label">bezpieczeństwo</div></div>
+    </div>
+    <ul>
+      <li>Scenariusze negatywne: pusty formularz, niepoprawny JSON, ujemna ilość składnika.</li>
+      <li>Testy budują aplikację, startują ją na osobnej bazie <code>test.db</code> i sprzątają po sobie.</li>
+      <li>Uruchomienie: <code>npm test</code></li>
+    </ul>
+    <div class="footer"><span>Meal Planner</span><span>10</span></div>
+  </section>
+
+  <!-- 11. Bezpieczeństwo -->
+  <section class="slide">
+    <h2>Bezpieczeństwo</h2>
+    <div class="cols">
+      <div class="col">
+        <ul>
+          <li><strong>Walidacja na serwerze</strong>, formularz tylko informuje szybciej.</li>
+          <li><strong>SQL injection:</strong> zapytania parametryzowane, kolumny sortowania z białej listy.</li>
+          <li><strong>XSS:</strong> React escapuje dane, do tego CSP.</li>
+        </ul>
+      </div>
+      <div class="col">
+        <ul>
+          <li><strong>Nagłówki:</strong> <code>X-Frame-Options</code>, <code>nosniff</code>, <code>Referrer-Policy</code>, brak <code>X-Powered-By</code>.</li>
+          <li><strong>Sekrety:</strong> <code>.env</code> w <code>.gitignore</code>, wzór w <code>.env.example</code>.</li>
+          <li><strong>Audyt:</strong> <code>npm audit</code> – 0 podatności.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:18px"><strong>Ograniczenia:</strong> brak logowania i limitu żądań, więc aplikacja jest do użytku lokalnego. CSP dopuszcza <code>'unsafe-inline'</code> dla skryptów hydracji Next.js.</p>
+    <div class="footer"><span>Meal Planner</span><span>11</span></div>
+  </section>
+
+  <!-- 12. Podsumowanie -->
+  <section class="slide title-slide">
+    <h1>Podsumowanie</h1>
+    <ul style="margin-top:20px">
+      <li>Jedna aplikacja: przepisy → plan → lista zakupów.</li>
+      <li>Trzy frameworki z realnymi rolami: Next.js, Bootstrap, Playwright.</li>
+      <li>Trwałe dane, walidacja na serwerze, 29 przechodzących testów, build produkcyjny.</li>
+    </ul>
+    <p style="margin-top:36px;font-size:34px;font-weight:700;color:var(--primary)">Dziękuję. Pytania?</p>
+  </section>
+
+</div>
+<div class="hint">← → / spacja: zmiana slajdu · F: pełny ekran · Ctrl/Cmd+P: eksport do PDF</div>
+
+<script>
+  const slides = [...document.querySelectorAll(".slide")];
+  let i = Math.max(0, Math.min(slides.length - 1, parseInt(location.hash.slice(1), 10) - 1 || 0));
+
+  function fit() {
+    const k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    slides.forEach((s) => (s.style.transform = `scale(${k})`));
+  }
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, idx) => s.classList.toggle("active", idx === i));
+    history.replaceState(null, "", `#${i + 1}`);
+  }
+  document.addEventListener("keydown", (e) => {
+    if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) show(i + 1);
+    else if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) show(i - 1);
+    else if (e.key === "Home") show(0);
+    else if (e.key === "End") show(slides.length - 1);
+    else if (e.key.toLowerCase() === "f") document.documentElement.requestFullscreen?.();
+  });
+  document.addEventListener("click", (e) => show(e.clientX > window.innerWidth / 2 ? i + 1 : i - 1));
+  window.addEventListener("resize", fit);
+  fit();
+  show(i);
+</script>
+</body>
+</html>

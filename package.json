@@ -1,0 +1,23 @@
+{
+  "name": "meal-planner",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "seed": "node scripts/seed.mjs",
+    "test": "playwright test",
+    "test:api": "playwright test --project=api"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "bootstrap": "^5.3.9",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}
